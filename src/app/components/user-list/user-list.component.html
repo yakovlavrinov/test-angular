@@ -1,0 +1,28 @@
+<div class="container">
+  <h2>User List</h2>
+
+  <!-- Поиск -->
+  <input type="text" placeholder="Search by name" [(ngModel)]="searchTerm" />
+
+  <!-- Фильтр -->
+  <select [(ngModel)]="filter">
+    <option value="all">All</option>
+    <option value="active">Active</option>
+    <option value="inactive">Inactive</option>
+  </select>
+
+  <!-- Список -->
+  <ul>
+    <li
+      *ngFor="let user of filteredUsers"
+      (click)="selectUser(user)"
+      [class.active-user]="user.active"
+      [class.inactive-user]="!user.active"
+    >
+      {{ user.name }}
+    </li>
+  </ul>
+
+  <!-- Email -->
+  <div *ngIf="selectedEmail" class="email-box"><strong>Email:</strong> {{ selectedEmail }}</div>
+</div>
